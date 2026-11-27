@@ -2,146 +2,120 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>TUMION – Ionosphere Maps</title>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>TUMION</title>
 
     <script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1200px;
-            margin: auto;
-            padding: 30px;
-            background: #f5f5f5;
-        }
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
 
-        header {
-            margin-bottom: 30px;
-        }
-
-        h1 {
-            color: #0065BD;
-            margin-bottom: 5px;
-        }
-
-        .subtitle {
-            color: #555;
-        }
-
-        .card {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-        }
-
-        #tec-map {
-            width: 100%;
-            height: 600px;
-        }
-
-        footer {
-            margin-top: 30px;
-            color: #666;
-            font-size: 14px;
-        }
-    </style>
 </head>
+
 
 <body>
 
 <header>
+
     <h1>TUMION</h1>
-    <div class="subtitle">
-        TUM Ionospheric Observation and Modeling
-    </div>
-</header>
-
-<div class="card">
-
-    <h2>Global VTEC</h2>
 
     <p>
-        Epoch: 2026-11-27 08:00 UTC
+        DGFI-TUM Ionosphere Maps
     </p>
 
-    <div id="tec-map"></div>
+</header>
 
-</div>
+
+<main>
+
+    <section class="controls">
+
+        <label for="product">
+            Product
+        </label>
+
+        <select id="product">
+
+            <option value="tec">
+                VTEC
+            </option>
+
+            <option value="rms">
+                VTEC RMS
+            </option>
+
+        </select>
+
+    </section>
+
+
+    <section class="map-card">
+
+        <div class="map-header">
+
+            <div>
+                <h2 id="map-title">
+                    Global VTEC
+                </h2>
+
+                <p id="epoch">
+                    Loading...
+                </p>
+            </div>
+
+        </div>
+
+
+        <div id="tec-map"></div>
+
+
+    </section>
+
+
+    <section class="metadata">
+
+        <h3>Product information</h3>
+
+        <p>
+            <strong>Institution:</strong>
+            DGFI-TUM
+        </p>
+
+        <p>
+            <strong>Product:</strong>
+            TUMION
+        </p>
+
+        <p>
+            <strong>Reference height:</strong>
+            450 km
+        </p>
+
+    </section>
+
+</main>
+
 
 <footer>
-    DGFI-TUM | Technical University of Munich
+
+    Deutsches Geodätisches Forschungsinstitut<br>
+    Technische Universität München
+
 </footer>
 
 
-<script>
-
-const lon = [-180, -120, -60, 0, 60, 120, 180];
-
-const lat = [-90, -60, -30, 0, 30, 60, 90];
-
-const tec = [
-    [2,  3,  4,  4,  3,  2,  2],
-    [4,  6,  8, 10,  8,  6,  4],
-    [8, 15, 25, 30, 25, 15,  8],
-    [10,20, 35, 40, 35, 20, 10],
-    [8, 15, 25, 30, 25, 15,  8],
-    [4,  6,  8, 10,  8,  6,  4],
-    [2,  3,  4,  4,  3,  2,  2]
-];
-
-const data = [{
-    x: lon,
-    y: lat,
-    z: tec,
-    type: "heatmap",
-
-    colorscale: "Turbo",
-
-    colorbar: {
-        title: "VTEC [TECU]"
-    },
-
-    hovertemplate:
-        "Lon: %{x}°<br>" +
-        "Lat: %{y}°<br>" +
-        "VTEC: %{z} TECU" +
-        "<extra></extra>"
-}];
-
-
-const layout = {
-
-    xaxis: {
-        title: "Longitude [°]",
-        range: [-180,180]
-    },
-
-    yaxis: {
-        title: "Latitude [°]",
-        range: [-90,90]
-    },
-
-    margin: {
-        l: 70,
-        r: 50,
-        t: 20,
-        b: 60
-    }
-
-};
-
-
-Plotly.newPlot(
-    "tec-map",
-    data,
-    layout,
-    {responsive: true}
-);
-
-</script>
+<script src="js/app.js"></script>
 
 </body>
+
 </html>
+
