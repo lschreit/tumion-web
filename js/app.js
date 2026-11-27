@@ -839,7 +839,8 @@ function drawMap() {
             ionosphereData.epoch
         );
 
-
+    const isMobile =
+        window.innerWidth <= 750;
     // ----------------------------------------------------
     // Heatmap
     // ----------------------------------------------------
@@ -892,15 +893,18 @@ function drawMap() {
         colorbar: {
 
             title: {
-
-                text:
-                    unitTitle
-
+                text: unitTitle
             },
 
-
             thickness:
-                18
+                isMobile ? 12 : 18,
+
+            len:
+                isMobile ? 0.75 : 1.0,
+
+            tickfont: {
+                size: isMobile ? 10 : 12
+            }
 
         },
 
@@ -947,8 +951,11 @@ function drawMap() {
 
         xaxis: {
 
-            title:
-                "Longitude [°]",
+            title: {
+                text: isMobile
+                    ? ""
+                    : "Longitude [°]"
+            },
 
 
             range:
@@ -956,7 +963,11 @@ function drawMap() {
 
 
             dtick:
-                30,
+                isMobile ? 60 : 30,
+
+            tickfont: {
+                size: isMobile ? 10 : 12
+            },
 
 
             showgrid:
@@ -975,8 +986,11 @@ function drawMap() {
 
         yaxis: {
 
-            title:
-                "Latitude [°]",
+            title: {
+                text: isMobile
+                    ? ""
+                    : "Latitude [°]"
+            },
 
 
             range:
@@ -984,7 +998,11 @@ function drawMap() {
 
 
             dtick:
-                30,
+                isMobile ? 30 : 30,
+
+            tickfont: {
+                size: isMobile ? 10 : 12
+            },
 
 
             showgrid:
@@ -1004,19 +1022,18 @@ function drawMap() {
         margin: {
 
             l:
-                70,
+                isMobile ? 48 : 70,
 
             r:
-                100,
+                isMobile ? 60 : 100,
 
             t:
-                20,
+                isMobile ? 10 : 20,
 
             b:
-                60
+                isMobile ? 45 : 60
 
         },
-
 
         plot_bgcolor:
             "white",
@@ -1041,14 +1058,12 @@ function drawMap() {
         layout,
 
         {
+            responsive: true,
 
-            responsive:
-                true,
+            displaylogo: false,
 
-
-            displaylogo:
-                false
-
+            displayModeBar:
+                isMobile ? false : "hover"
         }
 
     );
