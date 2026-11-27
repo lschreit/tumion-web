@@ -10,7 +10,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>TUMION</title>
+    <title>TUMION – Ionosphere Maps</title>
 
     <script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
 
@@ -37,32 +37,171 @@
 
 <main>
 
+    <!-- ==================================================
+         Controls
+         ================================================== -->
+
     <section class="controls">
 
-        <label for="product">
-            Product
-        </label>
+        <div class="control-row">
 
-        <select id="product">
+            <div class="control-group">
 
-            <option value="tec">
-                VTEC
-            </option>
+                <label for="product">
+                    Product
+                </label>
 
-            <option value="rms">
-                VTEC RMS
-            </option>
+                <select id="product">
 
-        </select>
+                    <option value="tec">
+                        VTEC
+                    </option>
+
+                    <option value="rms">
+                        VTEC RMS
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="control-group">
+
+                <label for="colorbar-max">
+                    Color scale
+                </label>
+
+                <select id="colorbar-max">
+
+                    <option value="5">
+                        0–5 TECU
+                    </option>
+
+                    <option value="10">
+                        0–10 TECU
+                    </option>
+
+                    <option value="20">
+                        0–20 TECU
+                    </option>
+
+                    <option value="30">
+                        0–30 TECU
+                    </option>
+
+                    <option value="50">
+                        0–50 TECU
+                    </option>
+
+                    <option value="75">
+                        0–75 TECU
+                    </option>
+
+                    <option
+                        value="100"
+                        selected
+                    >
+                        0–100 TECU
+                    </option>
+
+                    <option value="150">
+                        0–150 TECU
+                    </option>
+
+                    <option value="200">
+                        0–200 TECU
+                    </option>
+
+                    <option value="300">
+                        0–300 TECU
+                    </option>
+
+                    <option value="custom">
+                        Custom...
+                    </option>
+
+                </select>
+
+
+                <input
+                    id="colorbar-custom"
+                    type="number"
+                    min="1"
+                    max="1000"
+                    step="1"
+                    value="100"
+                    style="display:none"
+                >
+
+                <span>TECU</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==============================================
+             Time player
+             ============================================== -->
+
+        <div class="player">
+
+            <button
+                id="previous"
+                type="button"
+                title="Previous epoch"
+            >
+                &#9664;
+            </button>
+
+
+            <button
+                id="play"
+                type="button"
+            >
+                &#9654; Play
+            </button>
+
+
+            <button
+                id="next"
+                type="button"
+                title="Next epoch"
+            >
+                &#9654;
+            </button>
+
+
+            <input
+                id="time-slider"
+                type="range"
+                min="0"
+                max="0"
+                value="0"
+                step="1"
+            >
+
+
+            <span id="time-label">
+                Loading...
+            </span>
+
+        </div>
 
     </section>
 
+
+    <!-- ==================================================
+         Map
+         ================================================== -->
 
     <section class="map-card">
 
         <div class="map-header">
 
             <div>
+
                 <h2 id="map-title">
                     Global VTEC
                 </h2>
@@ -70,6 +209,7 @@
                 <p id="epoch">
                     Loading...
                 </p>
+
             </div>
 
         </div>
@@ -77,28 +217,42 @@
 
         <div id="tec-map"></div>
 
-
     </section>
 
 
+    <!-- ==================================================
+         Metadata
+         ================================================== -->
+
     <section class="metadata">
 
-        <h3>Product information</h3>
+        <h3>
+            Product information
+        </h3>
 
-        <p>
-            <strong>Institution:</strong>
-            DGFI-TUM
-        </p>
+        <div class="metadata-grid">
 
-        <p>
-            <strong>Product:</strong>
-            TUMION
-        </p>
+            <p>
+                <strong>Product:</strong>
+                TUMION
+            </p>
 
-        <p>
-            <strong>Reference height:</strong>
-            450 km
-        </p>
+            <p>
+                <strong>Institution:</strong>
+                DGFI-TUM
+            </p>
+
+            <p>
+                <strong>Reference height:</strong>
+                450 km
+            </p>
+
+            <p id="map-number">
+                <strong>Map:</strong>
+                –
+            </p>
+
+        </div>
 
     </section>
 
@@ -118,4 +272,3 @@
 </body>
 
 </html>
-

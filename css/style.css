@@ -1,148 +1,442 @@
+/* =========================================================
+   TUMION
+   ========================================================= */
+
+
+* {
+    box-sizing: border-box;
+}
+
+
 body {
     margin: 0;
- 
+
     font-family:
         Arial,
         Helvetica,
         sans-serif;
- 
+
     background:
         #f5f6f7;
- 
+
     color:
         #222;
 }
- 
- 
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+
 header {
     background:
         #0065bd;
- 
+
     color:
         white;
- 
+
     padding:
         25px 40px;
 }
- 
- 
+
+
 header h1 {
     margin: 0;
- 
+
     font-size:
         32px;
+
+    letter-spacing:
+        0.5px;
 }
- 
- 
+
+
 header p {
     margin:
         5px 0 0 0;
- 
+
     opacity:
         0.9;
 }
- 
- 
+
+
+/* =========================================================
+   Main
+   ========================================================= */
+
+
 main {
     max-width:
         1400px;
- 
+
     margin:
         auto;
- 
+
     padding:
         30px;
 }
- 
- 
+
+
+/* =========================================================
+   Controls
+   ========================================================= */
+
+
 .controls {
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        20px;
+
+    background:
+        white;
+
+    padding:
+        20px 25px;
+
     margin-bottom:
         20px;
+
+    border-radius:
+        8px;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,0.06);
 }
- 
- 
-.controls label {
-    font-weight:
-        bold;
- 
-    margin-right:
+
+
+.control-row {
+    display:
+        flex;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        30px;
+
+    align-items:
+        center;
+}
+
+
+.control-group {
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
         10px;
 }
- 
- 
-.controls select {
-    padding:
-        8px 15px;
- 
-    font-size:
-        16px;
+
+
+.control-group label {
+    font-weight:
+        bold;
 }
- 
- 
+
+
+.control-group select {
+    padding:
+        8px 12px;
+
+    border:
+        1px solid #ccc;
+
+    border-radius:
+        4px;
+
+    background:
+        white;
+
+    font-size:
+        14px;
+}
+
+
+#colorbar-custom {
+    width:
+        90px;
+
+    padding:
+        8px;
+
+    border:
+        1px solid #ccc;
+
+    border-radius:
+        4px;
+
+    font-size:
+        14px;
+}
+
+
+/* =========================================================
+   Player
+   ========================================================= */
+
+
+.player {
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    width:
+        100%;
+}
+
+
+.player button {
+    border:
+        none;
+
+    background:
+        #0065bd;
+
+    color:
+        white;
+
+    border-radius:
+        5px;
+
+    padding:
+        9px 15px;
+
+    cursor:
+        pointer;
+
+    font-size:
+        14px;
+}
+
+
+.player button:hover {
+    background:
+        #004a8f;
+}
+
+
+.player button:active {
+    transform:
+        translateY(1px);
+}
+
+
+#play {
+    min-width:
+        90px;
+}
+
+
+#time-slider {
+    flex:
+        1;
+
+    min-width:
+        250px;
+
+    accent-color:
+        #0065bd;
+}
+
+
+#time-label {
+    min-width:
+        175px;
+
+    font-family:
+        monospace;
+
+    font-size:
+        14px;
+
+    text-align:
+        right;
+}
+
+
+/* =========================================================
+   Map
+   ========================================================= */
+
+
 .map-card {
     background:
         white;
- 
+
     border-radius:
         8px;
- 
+
     padding:
         25px;
- 
+
     box-shadow:
         0 2px 8px rgba(0,0,0,0.08);
 }
- 
- 
+
+
 .map-header h2 {
     margin:
         0;
 }
- 
- 
+
+
 #epoch {
     color:
         #666;
+
+    margin-top:
+        5px;
 }
- 
- 
+
+
 #tec-map {
     width:
         100%;
- 
+
     height:
         650px;
 }
- 
- 
+
+
+/* =========================================================
+   Metadata
+   ========================================================= */
+
+
 .metadata {
     background:
         white;
- 
+
     margin-top:
         20px;
- 
+
     padding:
-        20px;
- 
+        20px 25px;
+
     border-radius:
         8px;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,0.05);
 }
- 
- 
+
+
+.metadata h3 {
+    margin-top:
+        0;
+}
+
+
+.metadata-grid {
+    display:
+        flex;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        10px 40px;
+}
+
+
+.metadata-grid p {
+    margin:
+        3px 0;
+}
+
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
+
 footer {
     margin-top:
         40px;
- 
+
     padding:
         30px;
- 
+
     text-align:
         center;
- 
+
     color:
         #666;
- 
+
     font-size:
         14px;
+}
+
+
+/* =========================================================
+   Responsive layout
+   ========================================================= */
+
+
+@media (max-width: 750px) {
+
+    main {
+        padding:
+            15px;
+    }
+
+
+    header {
+        padding:
+            20px;
+    }
+
+
+    .control-row {
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+
+        gap:
+            15px;
+    }
+
+
+    .player {
+        flex-wrap:
+            wrap;
+    }
+
+
+    #time-slider {
+        flex-basis:
+            100%;
+
+        order:
+            2;
+    }
+
+
+    #time-label {
+        text-align:
+            left;
+    }
+
+
+    #tec-map {
+        height:
+            500px;
+    }
+
 }
