@@ -1,274 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>TUMION – Ionosphere Maps</title>
-
-    <script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
-
-    <link
-        rel="stylesheet"
-        href="css/style.css"
-    >
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0065bd">
+  <title>TUMION – Operational Ionosphere Maps</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script defer src="js/app.js"></script>
 </head>
-
-
 <body>
-
-<header>
-
+<header class="site-header">
+  <div>
     <h1>TUMION</h1>
-
-    <p>
-        DGFI-TUM Ionosphere Maps
-    </p>
-
+    <p>DGFI-TUM operational ionosphere maps</p>
+  </div>
+  <div id="freshness" class="freshness" aria-live="polite">Loading index…</div>
 </header>
-
-
 <main>
-
-    <!-- ==================================================
-         Controls
-         ================================================== -->
-
-    <section class="controls">
-
-        <div class="control-row">
-
-            <div class="control-group">
-
-                <label for="product">
-                    Product
-                </label>
-
-                <select id="product">
-
-                    <option value="tec">
-                        VTEC
-                    </option>
-
-                    <option value="rms">
-                        VTEC RMS
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <div class="control-group">
-
-                <label for="colorbar-max">
-                    Color scale
-                </label>
-
-                <select id="colorbar-max">
-
-                    <option value="5">
-                        0–5 TECU
-                    </option>
-
-                    <option value="10">
-                        0–10 TECU
-                    </option>
-
-                    <option value="20">
-                        0–20 TECU
-                    </option>
-
-                    <option value="30">
-                        0–30 TECU
-                    </option>
-
-                    <option value="50">
-                        0–50 TECU
-                    </option>
-
-                    <option value="75">
-                        0–75 TECU
-                    </option>
-
-                    <option
-                        value="100"
-                        selected
-                    >
-                        0–100 TECU
-                    </option>
-
-                    <option value="150">
-                        0–150 TECU
-                    </option>
-
-                    <option value="200">
-                        0–200 TECU
-                    </option>
-
-                    <option value="300">
-                        0–300 TECU
-                    </option>
-
-                    <option value="custom">
-                        Custom...
-                    </option>
-
-                </select>
-
-
-                <input
-                    id="colorbar-custom"
-                    type="number"
-                    min="1"
-                    max="1000"
-                    step="1"
-                    value="100"
-                    style="display:none"
-                >
-
-                <span>TECU</span>
-
-            </div>
-
-        </div>
-
-
-        <!-- ==============================================
-             Time player
-             ============================================== -->
-
-        <div class="player">
-
-            <button
-                id="previous"
-                type="button"
-                title="Previous epoch"
-            >
-                &#9664;
-            </button>
-
-
-            <button
-                id="play"
-                type="button"
-            >
-                &#9654; Play
-            </button>
-
-
-            <button
-                id="next"
-                type="button"
-                title="Next epoch"
-            >
-                &#9654;
-            </button>
-
-
-            <input
-                id="time-slider"
-                type="range"
-                min="0"
-                max="0"
-                value="0"
-                step="1"
-            >
-
-
-            <span id="time-label">
-                Loading...
-            </span>
-
-        </div>
-
-    </section>
-
-
-    <!-- ==================================================
-         Map
-         ================================================== -->
-
-    <section class="map-card">
-
-        <div class="map-header">
-
-            <div>
-
-                <h2 id="map-title">
-                    Global VTEC
-                </h2>
-
-                <p id="epoch">
-                    Loading...
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div id="tec-map"></div>
-
-    </section>
-
-
-    <!-- ==================================================
-         Metadata
-         ================================================== -->
-
-    <section class="metadata">
-
-        <h3>
-            Product information
-        </h3>
-
-        <div class="metadata-grid">
-
-            <p>
-                <strong>Product:</strong>
-                TUMION
-            </p>
-
-            <p>
-                <strong>Institution:</strong>
-                DGFI-TUM
-            </p>
-
-            <p>
-                <strong>Reference height:</strong>
-                450 km
-            </p>
-
-            <p id="map-number">
-                <strong>Map:</strong>
-                –
-            </p>
-
-        </div>
-
-    </section>
-
+  <section class="card controls" aria-label="Map controls">
+    <div class="control-grid">
+      <label>Product
+        <select id="product">
+          <option value="tec">VTEC</option>
+          <option value="rms">VTEC RMS</option>
+        </select>
+      </label>
+      <label>Time window
+        <select id="time-window">
+          <option value="24" selected>Last 24 hours</option>
+          <option value="48">Last 48 hours</option>
+          <option value="72">Last 3 days</option>
+          <option value="168">Last 7 days</option>
+        </select>
+      </label>
+      <label>Color maximum
+        <select id="colorbar-max">
+          <option value="5">5 TECU</option>
+          <option value="10">10 TECU</option>
+          <option value="20">20 TECU</option>
+          <option value="30">30 TECU</option>
+          <option value="50">50 TECU</option>
+          <option value="75">75 TECU</option>
+          <option value="100" selected>100 TECU</option>
+          <option value="150">150 TECU</option>
+          <option value="200">200 TECU</option>
+          <option value="300">300 TECU</option>
+          <option value="custom">Custom…</option>
+        </select>
+      </label>
+      <label id="custom-scale-label" class="is-hidden">Custom maximum
+        <input id="colorbar-custom" type="number" min="0.1" max="2000" step="1" value="100" inputmode="decimal">
+      </label>
+    </div>
+    <div class="player">
+      <button id="previous" type="button" aria-label="Previous epoch">◀</button>
+      <button id="play" type="button" aria-label="Start animation">▶ Play</button>
+      <button id="next" type="button" aria-label="Next epoch">▶</button>
+      <input id="time-slider" type="range" min="0" max="0" value="0" step="1" aria-label="Epoch">
+      <time id="time-label">—</time>
+    </div>
+    <div id="window-summary" class="window-summary" aria-live="polite"></div>
+  </section>
+
+  <section class="card map-card">
+    <div class="map-heading">
+      <div><h2 id="map-title">Global VTEC</h2><p id="epoch">Loading…</p></div>
+      <div id="map-position" class="map-position">—</div>
+    </div>
+    <div id="tec-map" role="img" aria-label="Global ionosphere heatmap"></div>
+    <div id="message" class="message is-hidden" role="alert"></div>
+  </section>
+
+  <section class="card metadata">
+    <h2>Product information</h2>
+    <dl>
+      <div><dt>Product</dt><dd>TUMION</dd></div>
+      <div><dt>Institution</dt><dd>DGFI-TUM</dd></div>
+      <div><dt>Reference height</dt><dd id="reference-height">—</dd></div>
+      <div><dt>Source file</dt><dd id="source-file">—</dd></div>
+      <div><dt>Index generated</dt><dd id="generated-at">—</dd></div>
+    </dl>
+  </section>
 </main>
-
-
 <footer>
-
-    Deutsches Geodätisches Forschungsinstitut<br>
-    Technische Universität München
-
+  Deutsches Geodätisches Forschungsinstitut der Technischen Universität München<br>
+  Coastline data: Made with Natural Earth.
 </footer>
-
-
-<script src="js/app.js"></script>
-
 </body>
-
 </html>
