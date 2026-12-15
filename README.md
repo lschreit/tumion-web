@@ -15,7 +15,7 @@ The current prototype provides interactive visualization of global ionospheric m
 - Global coastline overlay
 - Interactive longitude, latitude, and TEC value display
 - Static deployment compatible with GitHub Pages
-- Lightweight client-side implementation without a backend
+- Lightweight client-side map viewer; anonymous pageview statistics via GoatCounter
  
 ## Ionospheric products
  
@@ -120,7 +120,7 @@ A local HTTP server is recommended instead of opening `index.html` directly beca
  
 The viewer is designed to run as a static GitHub Pages site.
  
-No server-side processing or database is required.
+No project-owned server-side processing or database is required. Anonymous pageview statistics are sent to the external GoatCounter service; see [Privacy-preserving visitor statistics](#privacy-preserving-visitor-statistics).
  
 For deployment:
  
@@ -132,6 +132,16 @@ For deployment:
 6. Save the configuration.
  
 The website will then be served directly from the repository.
+
+## Privacy-preserving visitor statistics
+
+The page loads GoatCounter asynchronously to record pageviews for internal statistics. No counter or analytics information is shown on the website. The integration does not send referrer URLs or query parameters and does not use browser cookies or local storage.
+
+GoatCounter's [privacy policy](https://www.goatcounter.com/help/privacy) says it stores aggregated statistics rather than individual pageviews and does not store IP addresses, full User-Agent headers, or tracker IDs in its database. It does use the site name, IP address, and User-Agent in memory for up to eight hours to distinguish repeat visits. Its hosted service stores data on servers in Finland and Germany and is operated from Ireland. These details are determined by GoatCounter and may change; review its current [privacy policy](https://www.goatcounter.com/help/privacy) and [GDPR guidance](https://www.goatcounter.com/help/gdpr).
+
+For pageview totals only, disable the optional browser, system, location, language, and screen-width statistics in the GoatCounter site settings. Collection of individual pageviews is off by default.
+
+The service considers a consent notice probably unnecessary in many cases, but explicitly notes that this depends on the applicable law and circumstances and is not legal advice. Before deployment, the responsible institution should confirm the legal basis and update its applicable public privacy notice to disclose this external service and its processing. The statistics are available only in the GoatCounter account and are not displayed to site visitors.
  
 ## Visualization
  
@@ -226,7 +236,7 @@ Scientific processing
    GitHub Pages
         │
         ▼
-     Browser
+     Browser ─────► GoatCounter (pageview statistics)
 ```
  
 This keeps the scientific processing independent from the visualization layer.
